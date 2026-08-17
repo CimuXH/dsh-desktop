@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DSH Desktop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="window-shell">
+      <header id="titlebar" class="titlebar">
+        <div class="brand">
+          <img class="brand-mark" src="icon.svg" alt="" aria-hidden="true" />
+          <span>DeepSeek Harness</span>
+        </div>
+
+        <div class="window-controls">
+          <button id="minimizeButton" type="button" title="最小化" aria-label="最小化">
+            <span class="window-icon minimize-icon" aria-hidden="true"></span>
+          </button>
+          <button id="maximizeButton" type="button" title="最大化" aria-label="最大化">
+            <span class="window-icon maximize-icon" aria-hidden="true"></span>
+          </button>
+          <button id="closeButton" class="close-button" type="button" title="关闭" aria-label="关闭">
+            <span class="window-icon close-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="loadingPanel" class="loading-panel">
+          <div id="spinner" class="spinner"></div>
+          <h1 id="statusTitle">正在启动 DSH</h1>
+          <p id="statusMessage">正在准备桌面环境…</p>
+          <pre id="errorDetails" hidden></pre>
+          <button id="retryButton" class="retry-button" type="button" hidden>重新尝试</button>
+        </section>
+
+        <!-- src 会在 DSH 服务准备好以后由 renderer.js 设置。 -->
+        <webview id="dshView" partition="persist:dsh" allowpopups></webview>
+      </main>
+
+      <div id="exitDialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="exitDialogTitle" hidden>
+        <section class="dialog-card">
+          <h2 id="exitDialogTitle">退出程序</h2>
+          <p>确定要退出程序吗？</p>
+          <div class="dialog-actions">
+            <button id="cancelExitButton" class="dialog-button secondary-button" type="button">取消</button>
+            <button id="confirmExitButton" class="dialog-button confirm-button" type="button">确定</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
